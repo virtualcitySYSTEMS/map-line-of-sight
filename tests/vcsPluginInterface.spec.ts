@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { VcsUiApp, loadPlugin, isValidPackageName, VcsPlugin } from '@vcmap/ui';
+import type { VcsPlugin } from '@vcmap/ui';
+import { VcsUiApp, loadPlugin, isValidPackageName } from '@vcmap/ui';
 import plugin from '../src/index.js';
 import packageJSON from '../package.json';
 
@@ -59,9 +60,7 @@ describe('VcsPlugin Interface test', () => {
   describe('internationalization', () => {
     it('may provide an i18n object and should provide at least en as fallback language', () => {
       if (pluginInstance?.i18n) {
-        expect(pluginInstance?.i18n)
-          .to.be.a('object')
-          .with.property('en');
+        expect(pluginInstance?.i18n).to.be.a('object').with.property('en');
       }
     });
     it('should use unscoped, camel-case plugin name as namespace for plugin specific i18n entries', () => {
@@ -137,6 +136,7 @@ describe('VcsPlugin Interface test', () => {
     });
 
     it('should override the plugin correctly', () => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
       expect(() => app.plugins.override(pluginInstance2!)).to.not.throw;
       app.plugins.override(pluginInstance2!);
       expect(app.plugins.getByKey(packageJSON.name)).to.have.property(
