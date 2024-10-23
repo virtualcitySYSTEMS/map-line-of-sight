@@ -188,7 +188,7 @@ export default function plugin(): LineOfSightPlugin {
     i18n: {
       en: {
         lineOfSight: {
-          lineOfSight: 'Line of sight',
+          lineOfSight: 'Create line of sight',
           linesOfSight: 'Lines of sight',
           create: 'Create line of sight',
           temporary: 'Temporary line of sight',
@@ -211,7 +211,7 @@ export default function plugin(): LineOfSightPlugin {
       },
       de: {
         lineOfSight: {
-          lineOfSight: 'Sichtachse',
+          lineOfSight: 'Sichtachse erstellen',
           linesOfSight: 'Sichtachsen',
           create: 'Erzeuge Sichtachse',
           temporary: 'Temporäre Sichtachse',
