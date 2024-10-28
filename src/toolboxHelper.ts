@@ -73,7 +73,7 @@ function createToolbox(
       icon: ICON,
       active: false,
       background: false,
-      disabled: false,
+      disabled: !(app.maps.activeMap instanceof CesiumMap),
       async callback(): Promise<void> {
         if (!this.active) {
           await plugin.startCreateLineOfSightSession(
