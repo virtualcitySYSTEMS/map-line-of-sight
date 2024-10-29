@@ -1,6 +1,6 @@
 {
   "name": "@vcmap/line-of-sight",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Allows visual line of sight analysis in VC Map",
   "type": "module",
   "main": "dist/index.js",
