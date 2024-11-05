@@ -71,8 +71,8 @@ function createToolbox(
       name,
       title: 'lineOfSight.lineOfSight',
       icon: ICON,
-      active: false,
-      background: true, // makes sure tool is in background when initial state contains feature
+      active: !!activeLineOfSightFeature.value,
+      background: !app.windowManager.has(windowId),
       disabled: !(app.maps.activeMap instanceof CesiumMap),
       async callback(): Promise<void> {
         if (!this.active) {

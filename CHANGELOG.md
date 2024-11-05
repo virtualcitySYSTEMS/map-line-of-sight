@@ -2,6 +2,7 @@
 
 - Fixes a bug where coordinate input for viewpoint was not possible
 - Fixes a bug where opening a link containing a line-of-sight state feature did not highlight feature and had button in wrong state
+- Makes sure initial values of toolbox button are correct
 
 # v1.0.1
 
