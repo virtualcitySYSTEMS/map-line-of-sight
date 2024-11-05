@@ -8,6 +8,7 @@ import {
 } from '@vcmap/core';
 import type { VcsUiApp } from '@vcmap/ui';
 import { nextTick, watch } from 'vue';
+import type { StyleFunction } from 'ol/style/Style.js';
 import type { LineOfSightPlugin } from './index.js';
 import {
   determineIntersection,
@@ -97,8 +98,7 @@ export async function startCreateLineOfSightSession(
   });
 
   interaction.viewpointSet.addEventListener((feature) => {
-    // @ts-expect-error{Type 'FeatureLike' is not assignable to type 'Feature<LineString>'.}
-    feature.setStyle(highlightStyleFunction);
+    feature.setStyle(highlightStyleFunction as StyleFunction);
     lineOfSightLayer.addFeatures([feature]);
     featureInProgress = feature as LineOfSightFeature;
   });

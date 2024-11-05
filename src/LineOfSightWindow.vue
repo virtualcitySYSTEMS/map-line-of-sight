@@ -285,12 +285,6 @@
                 }
               }),
               current.getGeometry()!.on('change', () => {
-                viewpointPosition.value = getViewpointPosition(
-                  current,
-                  viewpointAltitudeMode.value,
-                );
-                targetPosition.value = getTargetPosition(current);
-
                 const { activeMap } = app.maps;
                 if (activeMap instanceof CesiumMap)
                   current.set(

@@ -8,10 +8,12 @@ import { CesiumMap, moduleIdSymbol } from '@vcmap/core';
 import type { ShallowRef } from 'vue';
 import { shallowRef } from 'vue';
 import type { Coordinate } from 'ol/coordinate';
+import type { StyleFunction } from 'ol/style/Style';
 import { name, version, mapVersion } from '../package.json';
 import {
   createActiveLineOfSightFeature,
   defaultViewpointValues,
+  highlightStyleFunction,
   setupLineOfSightLayer,
   type LineOfSightFeature,
   type ViewpointAltitudeMode,
@@ -129,6 +131,7 @@ export default function plugin(): LineOfSightPlugin {
             activeLineOfSightFeature.value = lineOfSightLayer.getFeatureById(
               feature.getId()!,
             ) as LineOfSightFeature;
+            feature.setStyle(highlightStyleFunction as StyleFunction);
           }
         }
       }

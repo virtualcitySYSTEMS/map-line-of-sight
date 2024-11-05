@@ -1,3 +1,8 @@
+# v1.0.2
+
+- Fixes a bug where coordinate input for viewpoint was not possible
+- Fixes a bug where opening a link containing a line-of-sight state feature did not highlight feature and had button in wrong state
+
 # v1.0.1
 
 - toolbox button now deactivated on startup if active map is not CesiumMap.
