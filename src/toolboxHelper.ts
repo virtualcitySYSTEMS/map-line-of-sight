@@ -14,7 +14,7 @@ import LineOfSightWindow from './LineOfSightWindow.vue';
 import { name } from '../package.json';
 
 const ICON = '$vcsViewshed360';
-const INFO_URL = 'tools/lineOfSight.html';
+const INFO_URL = 'tools/lineofsightTool.html';
 
 export function createWindowComponentOptions(
   app: VcsUiApp,

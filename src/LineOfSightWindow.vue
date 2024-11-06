@@ -128,7 +128,7 @@
           @click="refresh()"
           tooltip="lineOfSight.refresh"
           variant="filled"
-          icon="$vcsRotateRight"
+          icon="mdi-refresh"
           class="mr-2"
         />
         <VcsFormButton

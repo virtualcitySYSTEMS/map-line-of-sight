@@ -30,6 +30,7 @@ type PluginConfig = Record<never, never>;
 type PluginState = {
   c?: Coordinate[];
   o?: number;
+  i?: Coordinate;
 };
 
 export type LineOfSightPlugin = VcsPlugin<PluginConfig, PluginState> & {
@@ -125,6 +126,9 @@ export default function plugin(): LineOfSightPlugin {
             altitudeMode,
             offest,
           );
+          if (state.i) {
+            feature.set('intersection', state.i);
+          }
           lineOfSightLayer.addFeatures([feature]);
 
           if (feature?.getId()) {
@@ -181,6 +185,9 @@ export default function plugin(): LineOfSightPlugin {
         state.c = feature.getGeometry()!.getCoordinates();
         if (feature.get('viewpoint_altitudeMode') === 'offset') {
           state.o = feature.get('viewpoint_offset');
+        }
+        if (feature.get('intersection')) {
+          state.i = feature.get('intersection');
         }
       }
       return state;
