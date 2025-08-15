@@ -1,3 +1,7 @@
+# v2.0.0
+
+- Updated @vcmap/core and @vcmap/ui to versions 6.2
+
 # v1.0.2
 
 - Fixes a bug where coordinate input for viewpoint was not possible

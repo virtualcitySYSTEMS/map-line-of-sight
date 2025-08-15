@@ -1,6 +1,6 @@
 <template>
   <v-sheet>
-    <template v-if="sessionType === SessionType.CREATE">
+    <template v-if="isCreate">
       <VcsHelp>
         <v-row no-gutters>
           <v-col cols="2" class="pr-1 d-flex justify-center">
@@ -65,7 +65,12 @@
         >
       </div>
     </template>
-    <template v-else>
+    <VcsWorkspaceWrapper
+      v-else
+      :disable-add="isPersisted"
+      @add-clicked="addToMyWorkspace"
+      @new-clicked="createNewLineOfSight"
+    >
       <VcsFormSection
         heading="lineOfSight.viewpoint"
         :header-actions="headerActions"
@@ -98,6 +103,7 @@
                 type="number"
                 unit="m"
                 placeholder="0"
+                :step="0.1"
                 @update:model-value="updateViewpointOffset"
               />
             </v-col>
@@ -115,31 +121,15 @@
           />
         </v-row>
       </VcsFormSection>
-      <v-divider />
-      <div class="d-flex w-full justify-space-between px-2 pt-2 pb-1">
-        <VcsFormButton
-          tooltip="lineOfSight.addToMyWorkspace"
-          icon="$vcsComponentsPlus"
-          :disabled="isPersisted"
-          class="mr-auto"
-          @click="addToMyWorkspace()"
-        />
+      <template #secondaryButton>
         <VcsFormButton
           tooltip="lineOfSight.refresh"
           variant="filled"
           icon="mdi-refresh"
-          class="mr-2"
           @click="refresh()"
         />
-        <VcsFormButton
-          variant="filled"
-          tooltip="lineOfSight.create"
-          @click="createNewLineOfSight()"
-        >
-          {{ $t('lineOfSight.new') }}
-        </VcsFormButton>
-      </div>
-    </template>
+      </template>
+    </VcsWorkspaceWrapper>
   </v-sheet>
 </template>
 
@@ -152,6 +142,7 @@
     VcsFormSection,
     VcsHelp,
     VcsTextField,
+    VcsWorkspaceWrapper,
   } from '@vcmap/ui';
   import type { PropType, Ref } from 'vue';
   import {
@@ -240,6 +231,7 @@
       VcsFormButton,
       VcsCheckbox,
       VcsTextField,
+      VcsWorkspaceWrapper,
     },
     props: {
       featureId: {
@@ -376,8 +368,10 @@
       });
 
       return {
-        sessionType: computed(() => editorSession.value?.type),
-        SessionType,
+        isCreate: computed(
+          () => editorSession.value?.type === SessionType.CREATE,
+        ),
+        isPersisted,
         altitudeModeOnCreation,
         offsetOnCreation,
         viewpointAltitudeMode,
@@ -428,7 +422,6 @@
             viewpointOffset.value,
           );
         },
-        isPersisted,
         addToMyWorkspace(): void {
           const feature = activeLineOfSightFeature.value;
           if (feature) {

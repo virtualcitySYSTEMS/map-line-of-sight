@@ -108,7 +108,7 @@ export function highlightStyleFunction(feature: Feature): Style[] {
 type Intersection = {
   position: Cartesian3;
   object: object;
-  exclude: boolean;
+  exclude?: boolean;
 };
 
 type RayScene = Scene & {
