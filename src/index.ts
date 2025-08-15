@@ -3,7 +3,7 @@ import type {
   VcsUiApp,
   EditorCollectionComponentClass,
 } from '@vcmap/ui';
-import type { VcsMap, VectorLayer, VisualisationType } from '@vcmap/core';
+import type { VcsMap, VectorLayer } from '@vcmap/core';
 import { CesiumMap, moduleIdSymbol } from '@vcmap/core';
 import type { ShallowRef } from 'vue';
 import { shallowRef } from 'vue';
@@ -96,7 +96,7 @@ export default function plugin(): LineOfSightPlugin {
       const layerHelper = await setupLineOfSightLayer(app);
       lineOfSightLayer = layerHelper.layer;
       app.categoryClassRegistry.registerClass(
-        this[moduleIdSymbol],
+        String(this[moduleIdSymbol]),
         LineOfSightCategory.className,
         LineOfSightCategory,
       );
@@ -112,7 +112,7 @@ export default function plugin(): LineOfSightPlugin {
       const destroyToolbox = addToolButtons(app, this);
 
       let mapActivatedListener: (() => void) | undefined;
-      function addStateFeature(map: VcsMap<VisualisationType>): void {
+      function addStateFeature(map: VcsMap): void {
         if (
           map instanceof CesiumMap &&
           state?.c &&

@@ -60,7 +60,7 @@
       </v-row>
       <v-divider />
       <div class="d-flex w-full justify-end px-2 pt-2 pb-1">
-        <VcsFormButton @click="cancel()" tooltip="lineOfSight.cancel">
+        <VcsFormButton tooltip="lineOfSight.cancel" @click="cancel()">
           {{ $t('lineOfSight.cancel') }}</VcsFormButton
         >
       </div>
@@ -86,19 +86,19 @@
             <v-col>
               <VcsCheckbox
                 :model-value="viewpointAltitudeMode"
-                @update:model-value="updateViewpointAltitudeMode"
                 true-value="offset"
                 false-value="absolute"
                 label="lineOfSight.hasOffset"
+                @update:model-value="updateViewpointAltitudeMode"
               />
             </v-col>
             <v-col cols="3">
               <VcsTextField
                 :model-value="viewpointOffset"
-                @update:model-value="updateViewpointOffset"
                 type="number"
                 unit="m"
                 placeholder="0"
+                @update:model-value="updateViewpointOffset"
               />
             </v-col>
           </v-row>
@@ -118,23 +118,23 @@
       <v-divider />
       <div class="d-flex w-full justify-space-between px-2 pt-2 pb-1">
         <VcsFormButton
-          @click="addToMyWorkspace()"
           tooltip="lineOfSight.addToMyWorkspace"
           icon="$vcsComponentsPlus"
           :disabled="isPersisted"
           class="mr-auto"
+          @click="addToMyWorkspace()"
         />
         <VcsFormButton
-          @click="refresh()"
           tooltip="lineOfSight.refresh"
           variant="filled"
           icon="mdi-refresh"
           class="mr-2"
+          @click="refresh()"
         />
         <VcsFormButton
-          @click="createNewLineOfSight()"
           variant="filled"
           tooltip="lineOfSight.create"
+          @click="createNewLineOfSight()"
         >
           {{ $t('lineOfSight.new') }}
         </VcsFormButton>
@@ -142,6 +142,7 @@
     </template>
   </v-sheet>
 </template>
+
 <script lang="ts">
   import type { VcsUiApp, WindowState } from '@vcmap/ui';
   import {
@@ -170,7 +171,6 @@
   import type { LineOfSightFeature, ViewpointAltitudeMode } from './setup.js';
   import { defaultViewpointValues, determineIntersection } from './setup.js';
   import { name } from '../package.json';
-  import { createTitle } from './LineOfSightCategory.js';
   import createJumpToViewpointAction from './jumpToViewpointAction.js';
 
   /**
@@ -206,6 +206,24 @@
     lineOfSight: LineOfSightFeature | undefined,
   ): Coordinate | undefined {
     return getPositionForLinePointsIndex(lineOfSight, 1);
+  }
+
+  function createTitle(collectionFeatures: LineOfSightFeature[]): string {
+    let title: string | undefined;
+    let count = 0;
+
+    const currentNames = new Set(
+      collectionFeatures.map((object) => object.get('title') as string),
+    );
+
+    while (!title) {
+      count += 1;
+      if (!currentNames.has(`lineOfSight-${count}`)) {
+        title = `lineOfSight-${count}`;
+      }
+    }
+
+    return title;
   }
 
   export default defineComponent({
@@ -271,7 +289,9 @@
         activeLineOfSightFeature,
         (current) => {
           removeCachedView();
-          listenerKeys.forEach((key) => unByKey(key));
+          listenerKeys.forEach((key) => {
+            unByKey(key);
+          });
           listenerKeys = [];
           if (current) {
             listenerKeys = [
@@ -348,7 +368,9 @@
       });
 
       onUnmounted(() => {
-        listenerKeys.forEach((key) => unByKey(key));
+        listenerKeys.forEach((key) => {
+          unByKey(key);
+        });
         destroyJumpToViewpointAction();
         editorSession.value?.stop();
       });

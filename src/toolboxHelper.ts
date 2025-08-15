@@ -123,7 +123,9 @@ function createToolbox(
   return {
     destroy(): void {
       pluginStateWatcher();
-      listeners.forEach((cb) => cb());
+      listeners.forEach((cb) => {
+        cb();
+      });
     },
     toolbox,
   };

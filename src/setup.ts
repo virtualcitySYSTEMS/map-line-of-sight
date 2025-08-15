@@ -31,12 +31,13 @@ export type ViewpointAltitudeMode = 'absolute' | 'offset';
 
 export type LineOfSightProperties = {
   title: string;
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   viewpoint_altitudeMode: ViewpointAltitudeMode;
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   viewpoint_offset: number;
   olcs_altitudeMode: 'absolute';
   intersection?: Coordinate;
 };
-export const LinePointsSymbol = Symbol('LinePoints');
 export type LineOfSightFeature = Feature<LineString>;
 
 export const defaultViewpointValues: {
@@ -184,7 +185,7 @@ function addFeatureListeners(line: LineOfSightFeature): () => void {
           line.getGeometry()?.setCoordinates(coords);
         } else if (line.get(key) === 'offset' && oldValue === 'absolute') {
           const coords = line.getGeometry()!.getCoordinates();
-          coords[0][2] += line.get('viewpoint_offset');
+          coords[0][2] += line.get('viewpoint_offset') as number;
           line.getGeometry()?.setCoordinates(coords);
         }
       } else if (
@@ -199,7 +200,9 @@ function addFeatureListeners(line: LineOfSightFeature): () => void {
   ];
 
   return () => {
-    listenerKeys.forEach((key) => unByKey(key));
+    listenerKeys.forEach((key) => {
+      unByKey(key);
+    });
   };
 }
 
@@ -231,7 +234,9 @@ export async function setupLineOfSightLayer(
       if (!feature.getProperty('viewpoint_altitudeMode')) {
         feature.setProperties({
           olcs_altitudeMode: 'absolute',
+          // eslint-disable-next-line @typescript-eslint/naming-convention
           viewpoint_altitudeMode: defaultViewpointValues.altitudeMode,
+          // eslint-disable-next-line @typescript-eslint/naming-convention
           viewpoint_offset: defaultViewpointValues.offset,
         });
       }
@@ -257,7 +262,9 @@ export async function setupLineOfSightLayer(
     layer,
     destroy(): void {
       unByKey(layerListeners);
-      featureListeners.forEach((cb) => cb());
+      featureListeners.forEach((cb) => {
+        cb();
+      });
       featureListeners.clear();
       app.layers.remove(layer);
       layer.destroy();

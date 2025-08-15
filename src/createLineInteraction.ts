@@ -14,7 +14,9 @@ export function createLineOfSightFeature(
     title: 'lineOfSight.temporary',
     geometry: new LineString(coordinates),
     olcs_altitudeMode: 'absolute',
+    // eslint-disable-next-line @typescript-eslint/naming-convention
     viewpoint_altitudeMode: altitudeMode,
+    // eslint-disable-next-line @typescript-eslint/naming-convention
     viewpoint_offset: offset,
   });
 }

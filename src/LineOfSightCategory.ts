@@ -57,24 +57,6 @@ export default class LineOfSightCategory extends Category<LineOfSightFeature> {
   }
 }
 
-export function createTitle(collectionFeatures: LineOfSightFeature[]): string {
-  let title: string | undefined;
-  let count = 0;
-
-  const currentNames = new Set(
-    collectionFeatures.map((object) => object.get('title') as string),
-  );
-
-  while (!title) {
-    count += 1;
-    if (!currentNames.has(`lineOfSight-${count}`)) {
-      title = `lineOfSight-${count}`;
-    }
-  }
-
-  return title;
-}
-
 type VisibilityState = 'visible' | 'hidden' | 'indeterminate';
 
 const visibilityIcons: Record<VisibilityState, string> = {
@@ -223,7 +205,9 @@ function createGlobalVisibilityAction(
     },
     destroy(): void {
       visibilityListener();
-      eventKeys.forEach((key) => unByKey(key));
+      eventKeys.forEach((key) => {
+        unByKey(key);
+      });
       layerStateListener();
     },
   };
@@ -400,7 +384,9 @@ export async function createCategory(
       destroyExportAction();
       destroyImportAction();
       destroyVisibilityAction();
-      collectionListeners.forEach((cb) => cb());
+      collectionListeners.forEach((cb) => {
+        cb();
+      });
     },
   };
 }
